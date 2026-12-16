@@ -1,70 +1,56 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Gentils, méchants et personnages féminins chez Marvel et DC
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** Amir Bouazza El Aroussi, Rabah Berrehal · Statistiques exploratoires · décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** `super_heros` ([fiche](catalogue/super_heros/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Nous avons voulu comparer les personnages de bandes dessinées Marvel et DC, avec deux questions de départ :
+
+1. Les personnages gentils apparaissent-ils dans plus de numéros que les méchants ?
+2. La part de personnages féminins est-elle différente chez Marvel et chez DC ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Données de FiveThirtyEight, issues des wikis de fans Marvel Wikia et DC Wikia (collecte de 2014), sous licence CC BY 4.0. Une ligne représente un personnage. Après la préparation, nous avons gardé 17 442 lignes sur 23 272 (74,9 %).
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/Berre250/Stats_exploratoires_Berrehal_Elaroussi.git
+cd Stats_exploratoires_Berrehal_Elaroussi
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Puis, dans Jupyter : _Noyau → Redémarrer et tout exécuter_.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **Les gentils apparaissent le plus :** leur médiane est de 7 numéros, contre 3 pour les méchants (test de Welch : p ≈ 10⁻²¹⁹, d de Cohen = 0,55, effet moyen).
+2. **L'écart entre gentils et méchants dépend de l'époque :** la médiane est de 19 contre 8 pour les personnages créés dans les années 1960, et de 4 dans les deux camps pour ceux des années 2000.
+3. **La part de personnages féminins diffère peu :** 28,5 % chez DC et 24,3 % chez Marvel. L'écart est significatif (khi-deux : p ≈ 3 × 10⁻⁹) mais pas important (V de Cramér = 0,045).
 
-1. 
-2. 
-3. 
+![Apparitions selon le camp](figures/apparitions_selon_camp.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+_Lecture : les gentils ont la médiane la plus haute (7 numéros), devant les neutres (4) et les méchants (3). L'échelle est logarithmique._
 
 ## Limites
 
-- 
-- 
+- **Collecte et sélection :** les wikis sont écrits par des fans et renseignent mieux les personnages populaires. Les lignes retirées concernent des personnages moins connus (médiane de 2 apparitions contre 4).
+- **Variable confondante :** un personnage ancien a eu plus de temps pour accumuler des apparitions. Nos tests montrent un lien, pas une cause.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+- **Amir Bouazza El Aroussi :** parties 0 à 3 du notebook.
+- **Rabah Berrehal :** création du dépôt, parties 4 à 6 du notebook, README.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+- **Parties 4 à 6 et README (Rabah) :** Claude (Anthropic) a corrigé le code des parties 4 et 5, reformulé les hypothèses, la justification des tests et l'explication de la petite p-valeur du test 2, et mis en forme la partie 6 . Les interprétations partent des réponses de Rabah, que Claude a corrigées et complétées avec les chiffres.
+- **Parties 0 à 3 (Amir) :** Claude (Anthropic) reformulation des reponses et ajustement des cellules de code
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : FiveThirtyEight. _Comic Books Are Still Made By Men, For Men And About Men_, données `comic-characters`. https://github.com/fivethirtyeight/data. Licence CC BY 4.0.
